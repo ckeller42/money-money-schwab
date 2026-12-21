@@ -73,6 +73,8 @@ your terminal; otherwise it notifies you to refresh with ⌘R).
 
 macOS protects `~/Downloads` with TCC (Transparency, Consent, and Control). MoneyMoney runs in a sandbox and cannot read this directory directly. The sync command copies the latest export into MoneyMoney's own data directory where the extension can read it. It also converts the `.xlsx` export to the CSV the extension reads, using only tools built into macOS (`perl`).
 
+The launcher runs in Terminal because writing into MoneyMoney's data directory needs a TCC permission ("data from other apps") that Terminal has. A self-signed app cannot get this permission, so the earlier `SchwabSync.app` approach was dropped.
+
 ## Supported Export Format
 
 | File Pattern | Source | Data |

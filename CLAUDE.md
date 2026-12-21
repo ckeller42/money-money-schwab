@@ -18,7 +18,7 @@
 ## Gotchas
 - MoneyMoney re-reads `schwab_eac.csv` only on account refresh; `sync.sh` triggers one via a System Events menu-click (no refresh command in its AppleScript dictionary). Needs Accessibility permission.
 - MoneyMoney sandbox: no `io.popen`, no zlib — the `.xlsx` is converted outside the sandbox by `xlsx2csv` (core Perl only, no CPAN).
-- Writing into MoneyMoney's container is gated by `kTCCServiceSystemPolicyAppDataDetailed`; macOS denies it for a self-signed app with no dialog even with Full Disk Access and after `tccutil reset` (tested 2026-11-15). Terminal holds the grant, so the sync runs in Terminal via `Schwab Sync.command`. Do not rebuild a GUI app for this.
+- Writing into MoneyMoney's container is gated by `kTCCServiceSystemPolicyAppDataDetailed`; macOS denies it for a self-signed app with no dialog even with Full Disk Access and after `tccutil reset` (tested 2026-11-15). Terminal holds the grant, so the sync runs in Terminal via `Schwab Sync.command` (Terminal write into the container confirmed on macOS 27.3, 2026-12-21). Do not rebuild a GUI app for this.
 - Real Schwab exports live in `~/Downloads` and the MoneyMoney container — never copy them into the repo or scratch output that gets committed.
 
 ## Dependabot
