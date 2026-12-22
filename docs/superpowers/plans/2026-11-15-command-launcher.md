@@ -70,7 +70,7 @@
 - [ ] **Step 4: Run tests and lint**
 
   Run: `bash tests/test_sync_wait.sh && shellcheck sync.sh tests/test_sync_wait.sh`
-  Expected: all five cases `PASS`, shellcheck silent.
+  Expected: all seven cases `PASS`, shellcheck silent.
 
 - [ ] **Step 5: Wire into hook and CI, commit**
 

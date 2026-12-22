@@ -122,7 +122,9 @@ if [ "$1" = "--wait" ]; then
   echo "Download the Equity Details Excel (.xlsx) from Schwab — waiting for it in ~/Downloads…"
   elapsed=0
   while [ "$elapsed" -lt "$timeout" ]; do
-    EAC="$(newest_recent_export $((10 + elapsed / 60 + 1)))"
+    # Window = 10 min + elapsed, so it always reaches back to when --wait
+    # started and still accepts an export downloaded in the last 10 minutes.
+    EAC="$(newest_recent_export $((10 + elapsed / 60)))"
     if [ -n "$EAC" ]; then
       sync_xlsx "$EAC"
       exit $?

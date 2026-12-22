@@ -36,10 +36,10 @@ echo ""
 
 # ── Terminal launcher ──────────────────────────────────────────────────────
 # A .command file opens in Terminal, which already holds the TCC grant that
-# writing into MoneyMoney's container needs. The path is wrapped
-# in double quotes so a checkout path with spaces still works.
+# writing into MoneyMoney's container needs. %q shell-quotes the path so a
+# checkout containing spaces or shell metacharacters ($, ", `) still works.
 LAUNCHER="$APP_DIR/Schwab Sync.command"
-printf '#!/bin/bash\nexec "%s/sync.sh" --wait\n' "$SCRIPT_DIR" > "$LAUNCHER"
+printf '#!/bin/bash\nexec %q --wait\n' "$SCRIPT_DIR/sync.sh" > "$LAUNCHER"
 chmod 755 "$LAUNCHER"
 echo "✓ Launcher installed: $LAUNCHER"
 if [ -d "$APP_DIR/SchwabSync.app" ]; then

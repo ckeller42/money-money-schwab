@@ -49,7 +49,7 @@ The installer will:
 
 ### Option A: Schwab Sync launcher (recommended)
 
-Double-click **Schwab Sync** in Applications (or find it with Spotlight). Terminal opens and it will:
+Double-click **Schwab Sync** in `/Applications` — or `~/Applications` if `/Applications` is not writable — or find it with Spotlight. Terminal opens and it will:
 
 1. Open the [Schwab Equity Awards Center](https://client.schwab.com/app/accounts/equityawards/#/equityTodayView) in your browser
 2. Wait for you to download the Equity Details Excel (`.xlsx`) file
@@ -119,8 +119,8 @@ money-money-schwab/
 ## Uninstall
 
 ```bash
-# Remove the launcher
-rm "/Applications/Schwab Sync.command"
+# Remove the launcher (installed to ~/Applications if /Applications was not writable)
+rm "/Applications/Schwab Sync.command" "$HOME/Applications/Schwab Sync.command" 2>/dev/null
 
 # Old SchwabSync.app (earlier versions) and its signing key, if present
 rm -rf /Applications/SchwabSync.app
